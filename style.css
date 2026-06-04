@@ -1,0 +1,287 @@
+/* Mengatur seluruh elemen HTML */
+*{
+
+/* Menghilangkan margin bawaan browser */
+margin:0;
+
+/* Menghilangkan padding bawaan browser */
+padding:0;
+
+/* Agar ukuran elemen menghitung padding dan border */
+box-sizing:border-box;
+
+/* Mengatur font default website */
+font-family:'Segoe UI',sans-serif;
+
+}
+
+/* Mengatur tampilan halaman utama */
+body{
+
+/* Warna latar belakang website */
+background:#f1f5f9;
+
+/* Jarak isi halaman dari tepi browser */
+padding:20px;
+
+}
+
+/* Container utama website */
+.container{
+
+/* Lebar maksimal konten */
+max-width:1200px;
+
+/* Membuat posisi konten di tengah */
+margin:auto;
+
+}
+
+/* Header yang berisi logo dan judul */
+header{
+
+/* Menggunakan Flexbox */
+display:flex;
+
+/* Posisi item sejajar vertikal */
+align-items:center;
+
+/* Jarak antara logo dan teks */
+gap:15px;
+
+/* Jarak bawah header */
+margin-bottom:25px;
+
+}
+
+/* Mengatur ukuran logo */
+.logo{
+
+/* Lebar logo */
+width:80px;
+
+}
+
+/* Dashboard informasi */
+.dashboard{
+
+/* Menggunakan Grid Layout */
+display:grid;
+
+/* Membuat 4 kolom sama besar */
+grid-template-columns:repeat(4,1fr);
+
+/* Jarak antar card */
+gap:15px;
+
+/* Jarak bawah dashboard */
+margin-bottom:20px;
+
+}
+
+/* Card informasi dashboard */
+.card-info{
+
+/* Warna biru */
+background:#2563eb;
+
+/* Warna teks putih */
+color:white;
+
+/* Jarak isi card */
+padding:20px;
+
+/* Membuat sudut melengkung */
+border-radius:12px;
+
+/* Teks berada di tengah */
+text-align:center;
+
+}
+
+/* Card umum */
+.card{
+
+/* Warna latar putih */
+background:white;
+
+/* Jarak isi card */
+padding:20px;
+
+/* Jarak antar card */
+margin-bottom:20px;
+
+/* Sudut card melengkung */
+border-radius:12px;
+
+/* Bayangan card */
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+
+}
+
+/* Layout 2 kolom */
+.grid{
+
+/* Menggunakan Grid */
+display:grid;
+
+/* Membuat 2 kolom */
+grid-template-columns:1fr 1fr;
+
+/* Jarak antar kolom */
+gap:20px;
+
+}
+
+/* Input dan Select */
+input,
+select{
+
+/* Lebar penuh */
+width:100%;
+
+/* Jarak isi dalam */
+padding:12px;
+
+/* Jarak atas */
+margin-top:10px;
+
+/* Jarak bawah */
+margin-bottom:10px;
+
+}
+
+/* Tombol */
+button{
+
+/* Jarak isi tombol */
+padding:12px;
+
+/* Warna biru */
+background:#2563eb;
+
+/* Warna teks putih */
+color:white;
+
+/* Menghilangkan border bawaan */
+border:none;
+
+/* Membuat sudut melengkung */
+border-radius:8px;
+
+/* Mengubah kursor menjadi tangan */
+cursor:pointer;
+
+}
+
+/* Efek saat mouse diarahkan ke tombol */
+button:hover{
+
+/* Warna lebih gelap */
+background:#1d4ed8;
+
+}
+
+/* Daftar list */
+li{
+
+/* Menghilangkan bullet */
+list-style:none;
+
+/* Warna latar */
+background:#f8fafc;
+
+/* Jarak isi */
+padding:10px;
+
+/* Jarak antar item */
+margin-top:8px;
+
+/* Sudut melengkung */
+border-radius:8px;
+
+}
+
+/* Transaksi pemasukan */
+.transaksi-pemasukan{
+
+/* Garis hijau di kiri */
+border-left:5px solid green;
+
+}
+
+/* Transaksi pengeluaran */
+.transaksi-pengeluaran{
+
+/* Garis merah di kiri */
+border-left:5px solid red;
+
+}
+
+/* ===================================== */
+/* FOOTER WEBSITE */
+/* ===================================== */
+
+.footer{
+
+    /* Jarak atas footer */
+    margin-top:40px;
+
+    /* Background gradasi */
+    background:linear-gradient(
+
+        /* Arah gradasi */
+        135deg,
+
+        /* Warna awal */
+        #f1f5f9,
+
+        /* Warna akhir */
+        #f1f5f9
+
+    );
+
+    /* Warna teks */
+    color:rgb(0, 0, 0);
+
+    /* Teks rata tengah */
+    text-align:center;
+
+    /* Jarak isi footer */
+    padding:25px 15px;
+
+    /* Garis atas footer */
+    border-top:3px solid rgba(255,255,255,0.3);
+
+    /* Efek bayangan */
+    box-shadow:0 -4px 15px rgba(0,0,0,0.1);
+
+}
+
+/* Judul footer */
+.footer-content h3{
+
+    /* Jarak bawah */
+    margin-bottom:10px;
+
+    /* Ukuran teks */
+    font-size:20px;
+
+    /* Ketebalan teks */
+    font-weight:600;
+
+}
+
+/* Paragraf footer */
+.footer-content p{
+
+    /* Jarak atas bawah */
+    margin:5px 0;
+
+    /* Ukuran font */
+    font-size:14px;
+
+    /* Transparansi teks */
+    opacity:0.95;
+
+}

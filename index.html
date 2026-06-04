@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<!-- Mendefinisikan bahwa dokumen menggunakan HTML5 -->
+
+<html lang="id">
+<!-- Bahasa halaman adalah Bahasa Indonesia -->
+
+<head>
+
+    <!-- Mengatur karakter agar mendukung huruf dan simbol umum -->
+    <meta charset="UTF-8">
+
+    <!-- Membuat tampilan responsif di HP dan Tablet -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Judul yang muncul pada tab browser -->
+    <title>Keuangan UKM Backend Engineering</title>
+
+    <!-- Logo/Favicon pada tab browser -->
+    <link rel="icon" type="image/png" href="image/LOGO UKM.png?v=1">
+
+    <!-- Menghubungkan file CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- Container utama untuk membatasi lebar website -->
+<div class="container">
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <!-- Logo UKM -->
+        <img src="image/LOGO UKM.png" class="logo">
+
+        <!-- Judul aplikasi -->
+        <div>
+            <h1>Keuangan UKM Backend Engineering</h1>
+            <p>Sistem Informasi Bendahara</p>
+        </div>
+
+    </header>
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <!-- Menampilkan informasi ringkas -->
+    <section class="dashboard">
+
+        <!-- Card saldo -->
+        <div class="card-info">
+            <h3>Saldo</h3>
+            <h2 id="saldo">Rp 0</h2>
+        </div>
+
+        <!-- Card total anggota -->
+        <div class="card-info">
+            <h3>Total Anggota</h3>
+            <h2 id="totalAnggota">0</h2>
+        </div>
+
+        <!-- Card anggota yang sudah membayar -->
+        <div class="card-info">
+            <h3>Sudah Bayar</h3>
+            <h2 id="jumlahLunas">0</h2>
+        </div>
+
+        <!-- Card anggota yang belum membayar -->
+        <div class="card-info">
+            <h3>Belum Bayar</h3>
+            <h2 id="jumlahBelum">0</h2>
+        </div>
+
+    </section>
+
+    <!-- ================= TAMBAH ANGGOTA ================= -->
+
+    <section class="card">
+
+        <h2>Tambah Anggota</h2>
+
+        <!-- Input nama anggota -->
+        <input
+        type="text"
+        id="namaAnggota"
+        placeholder="Nama Anggota">
+
+        <!-- Tombol menambah anggota -->
+        <button onclick="tambahAnggota()">
+            Tambah Anggota
+        </button>
+
+    </section>
+
+    <!-- ================= FILTER BULAN ================= -->
+
+    <section class="card">
+
+        <h2>Filter Bulan</h2>
+
+        <!-- Pilihan bulan -->
+        <select id="filterBulan" onchange="render()">
+
+            <option>Januari</option>
+            <option>Februari</option>
+            <option>Maret</option>
+            <option>April</option>
+            <option>Mei</option>
+            <option>Juni</option>
+            <option>Juli</option>
+            <option>Agustus</option>
+            <option>September</option>
+            <option>Oktober</option>
+            <option>November</option>
+            <option>Desember</option>
+
+        </select>
+
+        <!-- Pilihan tahun -->
+        <select id="filterTahun" onchange="render()">
+
+            <option>2026</option>
+            <option>2027</option>
+
+        </select>
+
+    </section>
+
+    <!-- ================= PEMBAYARAN KAS ================= -->
+
+    <section class="card">
+
+        <h2>Pembayaran Kas Rutin</h2>
+
+        <!-- Daftar anggota -->
+        <select id="anggotaSelect"></select>
+
+        <!-- Input nominal pembayaran -->
+        <input
+        type="number"
+        id="nominalKas"
+        placeholder="Nominal Kas">
+
+        <!-- Tombol simpan pembayaran -->
+        <button onclick="bayarKas()">
+            Simpan Pembayaran
+        </button>
+
+    </section>
+
+    <!-- ================= STATUS PEMBAYARAN ================= -->
+
+    <section class="grid">
+
+        <!-- Anggota yang sudah bayar -->
+        <div class="card">
+
+            <h2>✅ Sudah Bayar</h2>
+
+            <ul id="sudahBayar"></ul>
+
+        </div>
+
+        <!-- Anggota yang belum bayar -->
+        <div class="card">
+
+            <h2>❌ Belum Bayar</h2>
+
+            <ul id="belumBayar"></ul>
+
+        </div>
+
+    </section>
+
+    <!-- ================= KEUANGAN ORGANISASI ================= -->
+
+    <section class="card">
+
+        <h2>Keuangan Organisasi</h2>
+
+        <!-- Keterangan transaksi -->
+        <input
+        type="text"
+        id="keterangan"
+        placeholder="Keterangan">
+
+        <!-- Jumlah uang -->
+        <input
+        type="number"
+        id="jumlah"
+        placeholder="Jumlah">
+
+        <!-- Jenis transaksi -->
+        <select id="jenis">
+
+            <option value="pemasukan">
+                Pemasukan
+            </option>
+
+            <option value="pengeluaran">
+                Pengeluaran
+            </option>
+
+        </select>
+
+        <!-- Tombol tambah transaksi -->
+        <button onclick="tambahTransaksi()">
+            Tambah Transaksi
+        </button>
+
+        <!-- Daftar transaksi -->
+        <ul id="transaksiList"></ul>
+
+    </section>
+
+    <!-- ================= REKAP KAS ================= -->
+
+    <section class="card">
+
+        <h2>Rekap Kas Bulanan</h2>
+
+        <ul id="laporanBulanan"></ul>
+
+    </section>
+
+    <!-- ================= AUDIT LAPORAN ================= -->
+
+    <section class="card">
+
+        <h2>Audit Laporan</h2>
+
+        <!-- Filter bulan laporan -->
+       <select id="auditBulan">
+            <option>Januari</option>
+            <option>Februari</option>
+            <option>Maret</option>
+            <option>April</option>
+            <option>Mei</option>
+            <option>Juni</option>
+            <option>Juli</option>
+            <option>Agustus</option>
+            <option>September</option>
+            <option>Oktober</option>
+            <option>November</option>
+            <option>Desember</option>
+        </select>
+
+        <!-- Filter tahun laporan -->
+        <select id="auditTahun">
+            <option>2026</option>
+            <option>2027</option>
+        </select>
+
+        <!-- Export PDF -->
+        <button onclick="generatePDF()">
+            Export PDF
+        </button>
+
+        <!-- Export Excel -->
+        <button onclick="generateExcel()">
+            Export Excel
+        </button>
+
+    </section>
+
+    <!-- ================= PENGATURAN DATA ================= -->
+
+    <section class="card">
+
+        <h2>Pengaturan Data</h2>
+
+        <!-- Tombol menghapus seluruh data -->
+        <button onclick="resetSemua()" class="btn-reset">
+            Reset Semua Data
+        </button>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <h3>UKM Backend Engineering</h3>
+
+            <p>
+                Sistem Informasi Keuangan & Bendahara
+            </p>
+
+            <p>
+                © 2026 UKM Backend Engineering.
+                All Rights Reserved.
+            </p>
+
+            <p>
+                Developed by Tim Backend Engineering
+            </p>
+
+        </div>
+
+    </footer>
+
+</div>
+
+<!-- ================= LIBRARY ================= -->
+
+<!-- Library PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- Library Excel -->
+<script src="https://unpkg.com/xlsx-js-style/dist/xlsx.bundle.js"></script>
+
+<!-- Library Tabel PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<!-- File JavaScript utama -->
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
